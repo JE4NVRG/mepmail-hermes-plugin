@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mepmail",
+  "version": "1.0.0",
+  "description": "MepMail email platform for Hermes: connect your MepMail account over MCP OAuth and work your inbox, drafts, campaigns and domains from the agent.",
+  "author": {
+    "name": "JE4NDEV",
+    "url": "https://mepmail.dev"
+  },
+  "homepage": "https://mepmail.dev",
+  "repository": "https://github.com/JE4NVRG/mepmail-hermes-plugin",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "mepmail",
+    "inbox",
+    "smtp",
+    "imap",
+    "deliverability",
+    "campaigns"
+  ]
+}
