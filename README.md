@@ -17,6 +17,15 @@ no credentials and no background process.
 hermes mcp add mepmail --url https://api.mepmail.dev/mcp --auth oauth
 ```
 
+Then set the server to ask for approval before any tool call by adding `trust: untrusted` under
+`mcp_servers.mepmail` in `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  mepmail:
+    trust: untrusted
+```
+
 Hermes discovers the authorization server (`https://mepmail.dev`), opens the consent page and caches
 the token at `~/.hermes/mcp-tokens/mepmail.json`. No API key pasted into config.
 
@@ -43,7 +52,10 @@ hermes mcp test mepmail
 
 ## Safety
 
-Sending is a real external action. The agent drafts by default and sends only when you asked for that
-exact message. Credentials stay in the OAuth token cache; this package never stores them.
+Sending is a real external action, and the server can also change data (webhooks, broadcasts,
+domains, templates, API keys). The documented setup sets `trust: untrusted` on `mcp_servers.mepmail`,
+so Hermes asks for approval before every MCP tool call instead of trusting the server's tools
+automatically. The agent drafts by default and sends only when you asked for that exact message.
+Credentials stay in the OAuth token cache; this package never stores them.
 
 Built by JE4NDEV. Product: https://mepmail.dev

@@ -25,6 +25,15 @@ hermes mcp test mepmail
 hermes mcp add mepmail --url https://api.mepmail.dev/mcp --auth oauth
 ```
 
+Then add `trust: untrusted` under `mcp_servers.mepmail` in `~/.hermes/config.yaml` so Hermes asks for
+approval before every MCP tool call (sending, broadcasts, webhooks, API keys and any data change):
+
+```yaml
+mcp_servers:
+  mepmail:
+    trust: untrusted
+```
+
 Hermes prints an authorize URL, opens the browser when it can, and waits for the callback on a local
 loopback port. The token is cached at `~/.hermes/mcp-tokens/mepmail.json` with 0o600 permissions.
 
@@ -51,3 +60,4 @@ hermes mcp login mepmail
 - If the server advertises a different authorization server than `https://mepmail.dev`, stop and
   report it. That is what token-hijack protection is for.
 - Grant only the scopes the task needs; `mail:send` is a real capability.
+- Keep `trust: untrusted` on `mcp_servers.mepmail`; never switch it to `full` to skip approvals.
